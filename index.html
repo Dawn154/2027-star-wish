@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#04081a" />
+<meta name="description" content="星愿之夜 · 致2027年的你 —— 玛友会岁末邮筒，一份送给所有人的新年小礼物。" />
+<meta property="og:title" content="星愿之夜 · 致2027年的你" />
+<meta property="og:description" content="愿所有美好的期待，都能在新的一年里慢慢实现。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='6' font-size='24' fill='%23f7e2b6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+<title>星愿之夜 · 致2027年的你</title>
+
+<!-- 字体：自托管镜像，失败时回落到系统字体 -->
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+
+<style>
+/* ============================================================
+   0. 变量与基础
+   ============================================================ */
+:root{
+  --bg-0:#03060f;
+  --gold:#e9cb92;
+  --gold-2:#f7e2b6;
+  --gold-3:#d9ab63;
+  --warm:#fff6e9;
+  --text:rgba(255,247,236,.92);
+  --text-dim:rgba(255,247,236,.62);
+  --text-faint:rgba(255,247,236,.40);
+  --line:rgba(233,203,146,.22);
+  --line-soft:rgba(255,246,233,.10);
+  --maxw:640px;
+  --serif:"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{height:100%}
+
+body{
+  margin:0;
+  background:var(--bg-0);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.8;
+  letter-spacing:.02em;
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ============================================================
+   1. 星空背景（固定层，不参与滚动）
+   ============================================================ */
+.sky{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -10%, #1a2a5c 0%, #0b1330 40%, #050a1c 70%, var(--bg-0) 100%),
+    linear-gradient(180deg,#060c20 0%,#03060f 100%);
+}
+.sky::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(55% 32% at 82% 84%, rgba(233,203,146,.10), transparent 70%),
+    radial-gradient(50% 30% at 12% 22%, rgba(122,152,255,.12), transparent 72%),
+    radial-gradient(40% 26% at 50% 52%, rgba(181,150,255,.07), transparent 74%);
+}
+.starfield{position:absolute;inset:0}
+.starfield span{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  opacity:.2;
+  animation:twinkle linear infinite both;
+  will-change:opacity;
+}
+.starfield span.gold{
+  background:var(--gold-2);
+  box-shadow:0 0 6px rgba(247,226,182,.85), 0 0 14px rgba(233,203,146,.35);
+}
+@keyframes twinkle{
+  0%,100%{opacity:.12;transform:scale(.8)}
+  50%{opacity:.95;transform:scale(1)}
+}
+/* 偶发流星 */
+.shooting{
+  position:absolute;
+  top:12%;
+  left:-30%;
+  width:150px;
+  height:1px;
+  background:linear-gradient(90deg,rgba(255,246,233,0) 0%,rgba(255,246,233,.75) 65%,rgba(255,255,255,.95) 100%);
+  transform:rotate(16deg);
+  opacity:0;
+  animation:shoot 11s ease-in infinite;
+  animation-delay:3s;
+}
+@keyframes shoot{
+  0%{opacity:0;transform:rotate(16deg) translate3d(0,0,0)}
+  6%{opacity:.9}
+  16%{opacity:0;transform:rotate(16deg) translate3d(68vw,20vw,0)}
+  100%{opacity:0;transform:rotate(16deg) translate3d(68vw,20vw,0)}
+}
+
+/* ============================================================
+   2. 通用版式
+   ============================================================ */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto}
+
+/* 整页翻页：main 是一个整屏高的滚动容器，一页占一屏，上滑自动吸到下一屏 */
+.pages{
+  position:relative;
+  z-index:0;
+  height:100vh;
+  height:100dvh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scroll-snap-type:y mandatory;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.pages::-webkit-scrollbar{display:none;width:0;height:0}
+.page{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:calc(40px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom));
+  overflow:hidden;
+}
+
+/* 翻页指示点（固定在最右侧留白里） */
+.pager{
+  position:fixed;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.pager button{
+  width:22px;
+  height:22px;
+  padding:0;
+  border:0;
+  background:transparent;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+}
+.pager button::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:rgba(255,247,236,.32);
+  box-shadow:0 0 0 1px rgba(233,203,146,.18);
+  transition:background .35s ease, transform .35s ease, box-shadow .35s ease;
+}
+.pager button.on::before{
+  background:var(--gold-2);
+  transform:scale(1.5);
+  box-shadow:0 0 10px rgba(247,226,182,.7);
+}
+
+.hero{
+  justify-content:center;
+  padding:calc(48px + env(safe-area-inset-top)) 24px calc(84px + env(safe-area-inset-bottom));
+  text-align:center;
+}
+
+/* 封面：2027 · 新年快乐（复用结尾那套样式，尺寸在这里放大） */
+.hero-cover .end-year{font-size:clamp(64px,22vw,112px)}
+.hero-cover .end-title{font-size:clamp(27px,8vw,36px);margin-top:20px}
+.hero-cover .end-lines{margin-top:34px}
+.hero-cover .end-sign{margin-top:34px}
+.hero-cover .end-small{margin-top:8px}
+.hero-scroll{
+  position:absolute;
+  left:0;right:0;
+  bottom:calc(26px + env(safe-area-inset-bottom));
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--text-faint);
+  transition:opacity .45s ease;
+}
+.hero-scroll .arrow{
+  display:block;
+  margin-top:8px;
+  font-size:14px;
+  color:rgba(233,203,146,.7);
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+
+/* 区块 */
+.section{
+  position:relative;
+}
+.section-inner{width:100%;max-width:var(--maxw);margin:0 auto}
+.sec-tag{
+  font-size:11px;
+  letter-spacing:.30em;
+  text-indent:.30em;
+  color:rgba(233,203,146,.62);
+  margin:0 0 14px;
+  text-align:center;
+  font-weight:400;
+}
+.sec-title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(21px,6.2vw,26px);
+  letter-spacing:.10em;
+  text-indent:.10em;
+  color:#fffaf0;
+  margin:0;
+  text-align:center;
+  line-height:1.7;
+}
+.sec-desc{
+  margin:14px auto 0;
+  text-align:center;
+  font-size:13.5px;
+  color:var(--text-dim);
+  max-width:24em;
+  letter-spacing:.04em;
+}
+.hr-orn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:26px auto 0;
+  max-width:180px;
+  color:rgba(233,203,146,.5);
+  font-size:10px;
+}
+.hr-orn::before,.hr-orn::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,203,146,.45),transparent);
+}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:13px 26px;
+  border-radius:999px;
+  border:1px solid rgba(233,203,146,.5);
+  background:rgba(233,203,146,.07);
+  color:var(--gold-2);
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:400;
+  letter-spacing:.14em;
+  text-indent:.14em;
+  cursor:pointer;
+  transition:transform .2s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{
+  border:0;
+  background:linear-gradient(150deg,#f7e2b6 0%,#e9cb92 45%,#d3a259 100%);
+  color:#20160a;
+  font-weight:600;
+  box-shadow:0 10px 28px rgba(211,162,89,.26);
+}
+.btn-center{display:flex;justify-content:center;margin-top:22px}
+
+/* 入场动画 */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease, transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   3. 02 寄语
+   ============================================================ */
+.letter-card{
+  position:relative;
+  margin-top:30px;
+  padding:28px 24px 26px;
+  border:1px solid var(--line-soft);
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,246,233,.055) 0%,rgba(255,246,233,.018) 100%);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  overflow:hidden;
+}
+.letter-p{
+  font-family:var(--serif);
+  font-size:15px;
+  line-height:2.15;
+  color:rgba(255,247,236,.86);
+  margin:0 0 14px;
+  letter-spacing:.03em;
+  text-align:left;
+}
+.letter-p:last-child{margin-bottom:0}
+.letter-sign{
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--gold-2);
+  letter-spacing:.08em;
+  margin:18px 0 0;
+  text-align:right;
+}
+/* 末尾的致谢署名：单独一行，小字、左对齐 */
+.letter-thanks{
+  font-family:var(--serif);
+  font-size:12.5px;
+  line-height:1.9;
+  letter-spacing:.06em;
+  color:rgba(233,203,146,.72);
+  text-align:left;
+  margin:16px 0 0;
+}
+/* 长信在小屏上放不满一屏时，先在这一屏里单独上下滑，滑到头再翻页 */
+.page-letter .section-inner{
+  max-height:100%;
+  overflow-y:auto;
+  overscroll-behavior-y:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:2px 0;
+}
+.page-letter .section-inner::-webkit-scrollbar{display:none;width:0}
+/* 这一屏要塞进一屏，字号和间距比普通版式收一点 */
+.page-letter .letter-card{padding:22px 20px 20px;margin-top:22px}
+.page-letter .letter-p{font-size:13.5px;line-height:1.95;margin-bottom:10px}
+.page-letter .letter-thanks{margin-top:12px;font-size:12px}
+
+/* ============================================================
+   4. 03 点亮星星（飘动的星形 SVG）
+   ============================================================ */
+.star-choice{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin:22px auto 4px;
+  max-width:420px;
+  padding:8px 0 12px;
+  justify-items:center;
+}
+.choice-star{
+  position:relative;
+  width:100%;
+  max-width:92px;
+  aspect-ratio:1 / 1;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  border-radius:50%;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+  transition:background .45s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.choice-star:nth-child(3n+1){transform:translateY(10px)}
+.choice-star:nth-child(3n){transform:translateY(-8px)}
+.choice-star:active{transform:scale(.92)}
+
+.star-svg{
+  display:block;
+  width:64%;
+  height:64%;
+  opacity:.44;
+  filter:saturate(.6) brightness(1.16);
+  transform-origin:50% 50%;
+  animation:starDrift var(--drift,9s) ease-in-out infinite alternate;
+  animation-delay:var(--delay,0s);
+  transition:opacity .45s ease, filter .55s ease;
+  will-change:transform,opacity;
+  pointer-events:none;
+}
+@keyframes starDrift{
+  0%{transform:translate3d(0,0,0) rotate(-7deg) scale(1)}
+  55%{transform:translate3d(calc(var(--dx,10px) * .55), calc(var(--dy,-12px) * .55), 0) rotate(2deg) scale(1.05)}
+  100%{transform:translate3d(var(--dx,10px), var(--dy,-12px), 0) rotate(8deg) scale(.97)}
+}
+.choice-star.lit .star-svg{
+  opacity:1;
+  filter:drop-shadow(0 0 8px rgba(247,226,182,.85)) drop-shadow(0 0 22px rgba(233,203,146,.5));
+}
+.choice-star.lit{
+  background:radial-gradient(circle,rgba(233,203,146,.18) 0%,rgba(233,203,146,.05) 46%,transparent 68%);
+}
+
+.wish-card{
+  margin-top:24px;
+  min-height:150px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:26px 22px 22px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(233,203,146,.10),rgba(233,203,146,.02) 60%,rgba(255,246,233,.015) 100%);
+}
+.wish-text{
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:2;
+  color:#fffaf0;
+  margin:0;
+  max-width:19em;
+  letter-spacing:.04em;
+  text-wrap:balance;   /* 两行时自动均衡，避免最后一个字单独掉行 */
+}
+.wish-text.idle{color:var(--text-faint);font-size:14px}
+.wish-count{
+  margin:18px 0 0;
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--text-faint);
+}
+.wish-text.flip{animation:flipIn .55s ease both}
+@keyframes flipIn{
+  0%{opacity:0;transform:translateY(10px)}
+  100%{opacity:1;transform:none}
+}
+
+/* ============================================================
+   5. 04 烟花
+   ============================================================ */
+.fw-stage{
+  position:relative;
+  margin-top:28px;
+  height:240px;
+  border-radius:20px;
+  border:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(6,10,26,.55),rgba(3,6,15,.75));
+  overflow:hidden;
+  cursor:pointer;
+}
+.fw-stage canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.fw-hint{
+  position:absolute;
+  left:0;right:0;
+  bottom:10px;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--text-faint);
+  pointer-events:none;
+  transition:opacity .5s ease;
+}
+.fw-hint.hide{opacity:0}
+
+/* ============================================================
+   6. 封面用的祝福排版（原 05 结尾已删除，这套样式现在给封面用）
+   ============================================================ */
+.end-year{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(56px,19vw,92px);
+  line-height:1;
+  letter-spacing:.06em;
+  text-indent:.06em;
+  background:linear-gradient(170deg,#fffaf0 6%,#f3ddb2 52%,#c9975d 96%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 26px rgba(233,203,146,.3));
+  margin:0;
+}
+.end-title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(24px,7vw,30px);
+  letter-spacing:.20em;
+  text-indent:.20em;
+  color:#fffaf0;
+  margin:22px 0 0;
+}
+.end-lines{margin:28px 0 0}
+.end-lines p{
+  font-family:var(--serif);
+  font-size:14.5px;
+  line-height:2.2;
+  color:rgba(255,247,236,.8);
+  margin:0 0 6px;
+  letter-spacing:.04em;
+}
+.end-sign{
+  margin:34px 0 0;
+  font-size:13px;
+  letter-spacing:.22em;
+  text-indent:.22em;
+  color:rgba(233,203,146,.8);
+}
+.end-small{
+  margin:10px 0 0;
+  font-size:11.5px;
+  letter-spacing:.1em;
+  color:var(--text-faint);
+}
+.footer{
+  margin:26px auto 0;
+  max-width:var(--maxw);
+  padding:14px 22px 0;
+  border-top:1px solid rgba(255,246,233,.07);
+  text-align:center;
+  font-size:10px;
+  letter-spacing:.24em;
+  color:rgba(255,247,236,.28);
+  line-height:2;
+}
+
+/* ============================================================
+   7. 小屏适配 & 无障碍
+   ============================================================ */
+@media (max-width:360px){
+  .hero-cover .end-year{font-size:58px}
+  .hero-cover .end-title{font-size:25px;letter-spacing:.14em;text-indent:.14em}
+  .page{padding:calc(30px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+  .star-svg{width:72%;height:72%}
+  .fw-stage{height:190px}
+}
+/* 矮屏（很多安卓手机）压缩各页，保证一页一屏放得下 */
+@media (max-height:760px){
+  .choice-star{max-width:76px}
+  .star-choice{max-width:360px;margin-top:14px}
+  .wish-card{min-height:112px;padding:18px 18px 16px;margin-top:14px}
+  .fw-stage{height:180px;margin-top:18px}
+  .letter-p{font-size:14px;line-height:2}
+  .sec-desc{margin-top:10px}
+  .hr-orn{margin-top:16px}
+  .letter-card{margin-top:18px}
+}
+@media (min-width:768px){
+  .page{padding:calc(56px + env(safe-area-inset-top)) 24px calc(56px + env(safe-area-inset-bottom))}
+  .fw-stage{height:300px}
+  .letter-card{padding:36px 34px 32px}
+  .letter-p{font-size:15.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .starfield span,.shooting,.hero-scroll .arrow,.star-svg{animation:none !important}
+  .starfield span{opacity:.5}
+  .reveal{transition:none;opacity:1;transform:none}
+  .wish-text.flip{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 星空背景 ========== -->
+<div class="sky" aria-hidden="true">
+  <div class="starfield" id="starfield"></div>
+  <div class="shooting"></div>
+</div>
+
+<!-- ========== 星形 SVG 素材（一次定义，星星按钮重复引用） ========== -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="starGold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="48%" stop-color="#f3ddb2" />
+      <stop offset="100%" stop-color="#d9ab63" />
+    </linearGradient>
+
+    <!-- 边缘虚化：把星形模糊一份叠在下面当光晕，再压一层清晰的核心 -->
+    <filter id="edgeSoft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.72" result="soft" />
+      <feMerge>
+        <feMergeNode in="soft" />
+        <feMergeNode in="soft" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- 五角星 -->
+    <symbol id="star-5" viewBox="0 0 24 24">
+      <path d="M12 0.6 L14.67 8.32 L22.84 8.48 L16.33 13.41 L18.7 21.22 L12 16.55 L5.3 21.22 L7.67 13.41 L1.16 8.48 L9.33 8.32 Z"
+            fill="url(#starGold)" filter="url(#edgeSoft)" />
+    </symbol>
+  </defs>
+</svg>
+
+<main class="pages" id="pages">
+
+  <!-- ============================================================
+       01 · 封面：2027 新年快乐
+       ============================================================ -->
+  <section class="hero hero-cover page" id="top">
+    <p class="end-year">2027</p>
+    <h1 class="end-title">新年快乐！</h1>
+
+    <div class="end-lines">
+      <p>愿新的一年，我们都能成为更好的自己。</p>
+      <p>愿所有相遇都有意义，所有期待都有回响。</p>
+      <p>愿每一个认真生活的人，都能被生活温柔以待。</p>
+    </div>
+
+    <p class="end-sign">—— 玛友会</p>
+    <p class="end-small">愿新的一年，平安喜乐，万事胜意。</p>
+
+    <div class="hero-scroll" id="scrollHint">
+      上滑，翻到下一页
+      <span class="arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 · 我想说的话
+       ============================================================ -->
+  <section class="section page page-letter" id="letter">
+    <div class="section-inner">
+      <p class="sec-tag">02</p>
+      <h2 class="sec-title">我想说的话</h2>
+      <div class="hr-orn">✦</div>
+
+      <!-- 正文一次全部展示，不再折叠 -->
+      <div class="letter-card" id="letterCard">
+        <p class="letter-p">玛友会的大家好啊！首先在这里祝大家新的一年里平平安安、顺顺利利！</p>
+        <p class="letter-p">我一直觉得，能在这里认识大家是一件很幸运的事情。</p>
+        <p class="letter-p">在进入玛友会将近一年的时间里，我总是在潜水但是只是看群里大家的聊天记录和小程序的问答也收获颇丰。当然啦，我也会悄咪咪地问一些自己感到迷茫无措的问题，大家的回答更是让我倍感温暖。</p>
+        <p class="letter-p">很感谢大家的每一次认真回复，感谢那些看似平常，却给过我帮助和鼓励的善意。</p>
+        <p class="letter-p">可能大家并不觉得这些事情有多特别，但对当时的我来说，确实带来了不少温暖和鼓励。</p>
+        <p class="letter-p">所以，在新的一年到来之前，也想认真地对大家说一声：谢谢你们。</p>
+        <p class="letter-p">希望未来的日子里，我们都能继续保持热爱，勇敢地走自己的路，也希望大家都能遇见更多美好的事情。希望玛友会越来越好，也祝愿大家在新的一年可以早日遇到那个懂你的人！</p>
+        <p class="letter-thanks">在这里特别鸣谢星星姐姐和高斯姐姐！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 · 互动：点亮星星
+       ============================================================ -->
+  <section class="section page" id="wish">
+    <div class="section-inner">
+      <p class="sec-tag">03 · 互动</p>
+      <h2 class="sec-title">点亮星星，收获祝福</h2>
+      <p class="sec-desc">选一颗星星，看看它为你准备了什么祝福。</p>
+      <div class="hr-orn">✧</div>
+
+      <!-- 12 颗可点击的星星，由 JS 生成 -->
+      <div class="star-choice" id="starChoice" role="group" aria-label="十二颗可点击的星星"></div>
+
+      <div class="wish-card" id="wishCard">
+        <p class="wish-text idle" id="wishText">点一颗星星，收一句属于你的新年祝福。</p>
+        <p class="wish-count" id="wishCount">已点亮 0 / 12 颗星</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 · 烟花
+       ============================================================ -->
+  <section class="section page" id="fireworks">
+    <div class="section-inner">
+      <p class="sec-tag">04 · 烟花</p>
+      <h2 class="sec-title">让新年的烟花绽放</h2>
+      <p class="sec-desc">把这一刻的美好，送给即将到来的2027年。</p>
+      <div class="hr-orn">✦</div>
+
+      <div class="fw-stage" id="fwStage">
+        <canvas id="fwCanvas"></canvas>
+        <span class="fw-hint" id="fwHint">轻触画面，也可以放一朵</span>
+      </div>
+
+      <div class="btn-center">
+        <button class="btn btn-gold" id="fwBtn" type="button">✦ 绽放烟花 ✦</button>
+      </div>
+
+      <div class="footer">MAYOU CLUB · NEW YEAR 2027<br />岁末邮筒 · 一份简单的新年小礼物</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 右侧翻页指示点 -->
+<nav class="pager" id="pager" aria-label="页面导航">
+  <button type="button" data-i="0" aria-label="第 1 页：封面"></button>
+  <button type="button" data-i="1" aria-label="第 2 页：我想说的话"></button>
+  <button type="button" data-i="2" aria-label="第 3 页：点亮星星"></button>
+  <button type="button" data-i="3" aria-label="第 4 页：烟花"></button>
+</nav>
+
+<script>
+/* ============================================================
+   A. 星空背景：随机生成星点
+   ============================================================ */
+(function buildStarfield(){
+  var field = document.getElementById('starfield');
+  if(!field) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var count = window.innerWidth < 420 ? 85 : window.innerWidth < 760 ? 115 : 150;
+  var html = [];
+
+  for(var i = 0; i < count; i++){
+    var size = (Math.random() * 1.7 + 0.8);
+    var isGold = Math.random() < 0.16;
+    // 20% 的星星大一点，带一点光晕，作为视觉锚点
+    if(Math.random() < 0.2){ size += 1.2; }
+    var dur = (Math.random() * 3.6 + 2.4).toFixed(2);
+    var delay = (Math.random() * 5).toFixed(2);
+    html.push(
+      '<span' + (isGold ? ' class="gold"' : '') +
+      ' style="left:' + (Math.random() * 100).toFixed(2) + '%;' +
+      'top:' + (Math.random() * 100).toFixed(2) + '%;' +
+      'width:' + size.toFixed(2) + 'px;height:' + size.toFixed(2) + 'px;' +
+      'animation-duration:' + dur + 's;animation-delay:' + delay + 's;' +
+      'opacity:' + (Math.random() * 0.5 + 0.25).toFixed(2) + '"></span>'
+    );
+  }
+  field.innerHTML = html.join('');
+})();
+
+
+/* ============================================================
+   B. 整页翻页：右侧指示点 + 封面提示淡出
+   ============================================================ */
+(function paging(){
+  var box   = document.getElementById('pages');
+  var hint  = document.getElementById('scrollHint');
+  var pager = document.getElementById('pager');
+  if(!box) return;
+
+  var pages = box.querySelectorAll('.page');
+  var dots  = pager ? pager.querySelectorAll('button') : [];
+  var current = -1;
+
+  function setDot(i){
+    if(i === current) return;
+    current = i;
+    for(var d = 0; d < dots.length; d++){
+      dots[d].classList.toggle('on', d === i);
+    }
+  }
+
+  function revealUpTo(i){
+    for(var p = 0; p <= i && p < pages.length; p++){
+      if(pages[p].classList.contains('reveal')) pages[p].classList.add('in');
+    }
+  }
+
+  function onScroll(){
+    var i = Math.round(box.scrollTop / Math.max(1, box.clientHeight));
+    if(i < 0) i = 0;
+    if(i > pages.length - 1) i = pages.length - 1;
+    setDot(i);
+    revealUpTo(i);
+    if(i === pages.length - 1 && window.__fwAuto) window.__fwAuto();
+    if(hint) hint.style.opacity = box.scrollTop > 24 ? '0' : '1';
+  }
+
+  box.addEventListener('scroll', onScroll, { passive: true });
+
+  if(pager){
+    pager.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if(!b) return;
+      var idx = Number(b.dataset.i);
+      var target = pages[idx];
+      if(target){
+        setDot(idx);
+        revealUpTo(idx);
+        // 直接按元素偏移滚动，交给 scroll-snap 吸到整页上
+        box.scrollTop = target.offsetTop;
+      }
+    });
+  }
+
+  // 初始化：停在第 1 页
+  box.scrollTop = 0;
+  setDot(0);
+  revealUpTo(0);
+  if(hint) hint.style.opacity = '1';
+})();
+
+
+/* ============================================================
+   C. （原「寄语展开 / 收起」已去掉：正文现在一次全部展示）
+   ============================================================ */
+
+
+/* ============================================================
+   D. 祝福库：24 条，分四类
+   ============================================================ */
+var WISHES = [
+  /* 学业与事业 */
+  { c:'学业与事业', t:'愿你努力的事情，都能有好的结果。' },
+  { c:'学业与事业', t:'愿你今年的目标，都能一步步走到眼前。' },
+  { c:'学业与事业', t:'愿你在每一次考核面前，心里有底，手不发抖。' },
+  { c:'学业与事业', t:'愿你付出的每一分认真，都被看见、被记得。' },
+  { c:'学业与事业', t:'愿你想要的那个机会，在2027年如约而至。' },
+  { c:'学业与事业', t:'愿你熬过的夜，最后都变成将来的底气。' },
+
+  /* 生活与健康 */
+  { c:'生活与健康', t:'愿你和挂念的人，都平平安安，身体舒服。' },
+  { c:'生活与健康', t:'愿你在冷的时候有热水，累的时候有枕头。' },
+  { c:'生活与健康', t:'愿你三餐按时，睡得踏实，烦恼睡得着觉。' },
+  { c:'生活与健康', t:'愿每一个平凡的日子，都有值得期待的小惊喜。' },
+  { c:'生活与健康', t:'愿你想去的地方，都能攒够时间和心情去一趟。' },
+  { c:'生活与健康', t:'愿你的2027，少生病，多晒太阳。' },
+
+  /* 人际与情感 */
+  { c:'人际与情感', t:'愿你在疲惫的时候有人理解，在开心的时候有人分享。' },
+  { c:'人际与情感', t:'愿有人记得你说过的小事，也愿意听你讲废话。' },
+  { c:'人际与情感', t:'愿你喜欢的人，也正好在向你走来。' },
+  { c:'人际与情感', t:'愿你和重要的人，不因距离变淡，只因时间变亲。' },
+  { c:'人际与情感', t:'愿你的善意都被人接住，也愿你被温柔以待。' },
+  { c:'人际与情感', t:'愿你不再为不值得的关系，消耗自己。' },
+
+  /* 自我成长 */
+  { c:'自我成长', t:'愿2027年的你，依旧热爱生活。' },
+  { c:'自我成长', t:'愿你有勇气追逐梦想，也有能力享受生活。' },
+  { c:'自我成长', t:'愿新的一年，心中有光，脚下有路。' },
+  { c:'自我成长', t:'愿你不必事事完美，也能坦然地喜欢自己。' },
+  { c:'自我成长', t:'愿未来的每一步，都比昨天更加坚定。' },
+  { c:'自我成长', t:'愿你慢慢成为，自己也会喜欢的那种人。' }
+];
+
+
+/* ============================================================
+   E. 点亮星星：点一颗，出一句同类祝福
+   ============================================================ */
+(function starWish(){
+  var box   = document.getElementById('starChoice');
+  var text  = document.getElementById('wishText');
+  var count = document.getElementById('wishCount');
+  if(!box || !text) return;
+
+  var CATS = ['学业与事业','生活与健康','人际与情感','自我成长'];
+  var stars = [];
+  var litCount = 0;
+  var lastText = '';
+
+  for(var i = 0; i < 12; i++){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice-star';
+    b.setAttribute('aria-label', '第' + (i + 1) + '颗星星，点一下收一句祝福');
+    b.setAttribute('aria-pressed', 'false');
+    b.dataset.cat = CATS[i % CATS.length];
+
+    // 五角星：大小和漂浮轨迹各不相同
+    var size  = (46 + Math.random() * 20).toFixed(1);          // 占按钮的百分比
+    if(i === 4){ size = '70'; }                                // 留一颗当视觉锚点
+    var dx    = (Math.random() * 22 - 11).toFixed(1);          // 横向漂移
+    var dy    = (-(8 + Math.random() * 12)).toFixed(1);        // 纵向漂移（整体往上飘）
+    var drift = (7 + Math.random() * 5).toFixed(1);            // 一次漂移的秒数
+    var delay = (-Math.random() * 6).toFixed(1);               // 负延迟：一进页面就在各自节奏上
+
+    b.innerHTML =
+      '<svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ' +
+      'style="width:' + size + '%;height:' + size + '%;--dx:' + dx + 'px;--dy:' + dy + 'px;' +
+      '--drift:' + drift + 's;--delay:' + delay + 's">' +
+      '<use href="#star-5"></use></svg>';
+
+    box.appendChild(b);
+    stars.push(b);
+  }
+
+  function pickWish(category){
+    var pool = WISHES.filter(function(w){ return w.c === category; });
+    var chosen = pool[Math.floor(Math.random() * pool.length)];
+    // 避免和上一条重复
+    if(pool.length > 1 && chosen.t === lastText){
+      chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
+    }
+    lastText = chosen.t;
+    return chosen;
+  }
+
+  function show(star){
+    var wish = pickWish(star.dataset.cat);
+
+    if(!star.classList.contains('lit')){
+      star.classList.add('lit');
+      star.setAttribute('aria-pressed', 'true');
+      litCount++;
+      count.textContent = '已点亮 ' + litCount + ' / 12 颗星';
+    }
+
+    text.classList.remove('idle', 'flip');
+    // 重排一次，让 flip 动画重新播放
+    void text.offsetWidth;
+    text.textContent = wish.t;
+    text.classList.add('flip');
+
+    if(litCount === 12){
+      count.textContent = '十二颗星都亮了 · 新年快乐';
+    }
+  }
+
+  box.addEventListener('click', function(e){
+    var star = e.target.closest ? e.target.closest('.choice-star') : null;
+    if(star) show(star);
+  });
+})();
+
+
+/* ============================================================
+   F. 烟花：Canvas 粒子
+   ============================================================ */
+(function fireworks(){
+  var stage  = document.getElementById('fwStage');
+  var canvas = document.getElementById('fwCanvas');
+  var hint   = document.getElementById('fwHint');
+  if(!stage || !canvas || !canvas.getContext) return;
+
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var particles = [];
+  var rafId = null;
+  var lastTs = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var COLORS = ['#f7e2b6', '#e9cb92', '#fff6e9', '#d9ab63', '#ffe9c0', '#c8d8ff'];
+
+  function resize(){
+    var rect = stage.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width  = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  function frame(ts){
+    if(!lastTs) lastTs = ts;
+    var dt = Math.min(ts - lastTs, 34);
+    lastTs = ts;
+    var k = dt / 16.667;
+
+    // 用 destination-out 做拖尾：每帧擦掉一点透明度，粒子留下余光
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.3, 0.14 * k).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'lighter';
+    for(var i = particles.length - 1; i >= 0; i--){
+      var p = particles[i];
+      p.x  += p.vx * k;
+      p.y  += p.vy * k;
+      p.vy += p.g * k;
+      p.vx *= Math.pow(0.975, k);
+      p.vy *= Math.pow(0.975, k);
+      p.life -= p.decay * k;
+
+      if(p.life <= 0 || p.y > H + 20){
+        particles.splice(i, 1);
+        continue;
+      }
+
+      var a = p.life > 0.75 ? 1 : Math.max(0, p.life / 0.75);
+      ctx.globalAlpha = a * (0.85 + Math.random() * 0.15);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if(particles.length){
+      rafId = requestAnimationFrame(frame);
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, W, H);
+      rafId = null;
+      lastTs = 0;
+    }
+  }
+
+  function burst(x, y, power){
+    power = power || 1;
+    // 粒子总量设上限，避免连放时手机端掉帧
+    if(particles.length > 900) return;
+
+    var n = Math.round((W < 380 ? 58 : 88) * power);
+    // 每次爆炸挑一组同色系，避免颜色太杂
+    var main = COLORS[Math.floor(Math.random() * COLORS.length)];
+    var accent = COLORS[Math.floor(Math.random() * COLORS.length)];
+    var speed = (Math.min(W, H) < 240 ? 3.6 : 4.4) * (0.82 + 0.34 * power);
+
+    for(var i = 0; i < n; i++){
+      var ang = (Math.PI * 2 * i) / n + Math.random() * 0.08;
+      var sp  = speed * (0.4 + Math.random() * 0.92);
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        g: 0.042,
+        r: Math.random() * 1.1 + 0.6,
+        color: Math.random() < 0.72 ? main : accent,
+        life: 1,
+        decay: Math.random() * 0.014 + 0.018
+      });
+    }
+    // 中心的一点亮核
+    for(var j = 0; j < 6; j++){
+      particles.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        g: 0.01, r: 3.0, color: '#fff6e9',
+        life: 1, decay: 0.03
+      });
+    }
+
+    if(!rafId){
+      lastTs = 0;
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+
+  /* 一次点击 = 一整串：错开时间、错开位置，最后补一朵大的收尾 */
+  var timers = [];
+  function volley(total){
+    var spacing = 130;
+    for(var i = 0; i < total; i++){
+      (function(i){
+        var t = setTimeout(function(){
+          var isFinale = (i === total - 1);
+          var x = W * (0.16 + Math.random() * 0.68);
+          var y = H * (0.10 + Math.random() * 0.38);
+          burst(x, y, isFinale ? 1.5 : 1);
+        }, 100 + i * spacing + Math.random() * 70);
+        timers.push(t);
+      })(i);
+    }
+    // 只保留最近这一串的计时器，避免越点越多
+    if(timers.length > 30){
+      timers.splice(0, timers.length - 30);
+    }
+  }
+
+  /* --- 尺寸 --- */
+  var resizeTimer = null;
+  function onResize(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      resize();
+      particles.length = 0;
+    }, 120);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+
+  /* --- 触发入口：按钮放一串，点画面放一朵 --- */
+  var btn = document.getElementById('fwBtn');
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(hint) hint.classList.add('hide');
+      resizeIfNeeded();
+      volley(W < 380 ? 5 : 6);
+    });
+  }
+
+  stage.addEventListener('click', function(e){
+    if(hint) hint.classList.add('hide');
+    var rect = stage.getBoundingClientRect();
+    burst(e.clientX - rect.left, e.clientY - rect.top, 1.1);
+  });
+
+  /* 保障画布尺寸（首屏外的区块在首次进入时可能还没量到宽度） */
+  function resizeIfNeeded(){
+    var rect = stage.getBoundingClientRect();
+    if(Math.round(rect.width) !== W || Math.round(rect.height) !== H){ resize(); }
+  }
+  resize();
+
+  /* --- 翻到这一页时自动放一小串（尊重减弱动效设置） --- */
+  var autoDone = false;
+  window.__fwAuto = function(){
+    if(autoDone || reduced) return;
+    autoDone = true;
+    resizeIfNeeded();
+    setTimeout(function(){
+      volley(4);
+      if(hint) hint.classList.add('hide');
+    }, 260);
+  };
+})();
+
+
+/* ============================================================
+   G. 入场淡入：交给上面的翻页逻辑统一处理（减弱动效时直接全部显示）
+   ============================================================ */
+(function revealFallback(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var items = document.querySelectorAll('.reveal');
+    for(var i = 0; i < items.length; i++){ items[i].classList.add('in'); }
+  }
+})();
+</script>
+</body>
+</html>
